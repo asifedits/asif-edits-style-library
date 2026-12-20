@@ -740,8 +740,18 @@ function rw(r){r=guideNormalize(r);let w=r.toLowerCase()+guideIntentTokens(r),W=
     }
 
     // ---- Training file Q&A (assets/guide-training.js) ----
-    // All 300 records from asif_edits_library_guide_training.json:
-    // 15 tools/topics x 20 tasks, English / Roman Urdu / Urdu / Hindi.
+    // 900 records + 15 v2 intents merged from four training
+    // files, no duplicates (v2: 75 of 320 rows kept; 180 repeated
+    // generic tip rows and 65 rows duplicating Guide answers or
+    // claiming pricing/credits/menus removed):
+    // first file 300 (15 tools/topics x 20 tasks) + second file
+    // asif_edits_library_guide_training__1.json 300 (20 categories
+    // x 15 topics; its 2 fallback/explain-simpler records duplicate
+    // the Guide's own answers and were removed) + part 2 file
+    // asif_edits_library_guide_training_part2.json 300 (25 general
+    // categories x 12). Library-specific answers above run first,
+    // so general price/login/credits answers never replace them.
+    // English / Roman Urdu / Urdu / Hindi.
     // Runs after the Guide's own specific answers above and before the
     // broad handlers below, and only on a strong match (tool/topic +
     // task both in the question), so style picking, storyboard,
