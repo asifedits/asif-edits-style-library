@@ -32,27 +32,27 @@
     <script src="assets/app.js" defer></script>
     <script>
       // ============================================================
-      // FREE GOOGLE LOGIN (Firebase Auth) — no domain to buy.
-      // One-time setup (about 5 minutes):
-      //   1. console.firebase.google.com -> create a free project.
-      //   2. Authentication -> Sign-in method -> enable Google.
-      //   3. Project settings -> Your apps -> Web app (</>) ->
-      //      copy the firebaseConfig values.
-      //   4. Paste them below, replacing every PASTE_... value.
-      //   5. Authentication -> Settings -> Authorized domains ->
-      //      add this site's address (e.g. asifedits.github.io
-      //      or the Railway domain). localhost works already.
-      // After step 4, "Continue with Google" works. Until then the
-      // button shows these steps and email login works as before.
+      // GOOGLE + FACEBOOK + APPLE LOGIN (Firebase Auth).
+      // Firebase project "asif-edits" config is set below and
+      // Google login is live. Free test mode: login is optional —
+      // packs, copy and SKILL.md download work without login.
+      // Still to enable in Firebase console when ready:
+      //   - Facebook: Authentication -> Sign-in method -> Facebook
+      //     (needs a Meta app ID + secret from developers.facebook.com)
+      //   - Apple: Authentication -> Sign-in method -> Apple
+      //     (needs an Apple Developer account + Services ID/key)
+      //   - Authentication -> Settings -> Authorized domains ->
+      //     make sure this site's address is added
+      //     (e.g. asifedits.github.io or the Railway domain).
       // Full notes: assets/firebase-auth.js
       // ============================================================
       window.ASIF_FIREBASE_CONFIG = {
-        apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
-        authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-        projectId: "PASTE_YOUR_PROJECT_ID",
-        storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
-        messagingSenderId: "PASTE_YOUR_SENDER_ID",
-        appId: "PASTE_YOUR_APP_ID"
+        apiKey: "AIzaSyB5H47T8RyLdtqmIRD5QGom9Bd7CjmIh4M",
+        authDomain: "asif-edits.firebaseapp.com",
+        projectId: "asif-edits",
+        storageBucket: "asif-edits.firebasestorage.app",
+        messagingSenderId: "426216257274",
+        appId: "1:426216257274:web:32b85629df73668c3f7b43"
       };
     </script>
     <script src="assets/firebase-auth.js" defer></script>
