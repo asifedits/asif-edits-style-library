@@ -739,6 +739,22 @@ function rw(r){r=guideNormalize(r);let w=r.toLowerCase()+guideIntentTokens(r),W=
       );
     }
 
+    // ---- Training file Q&A (assets/guide-training.js) ----
+    // All 300 records from asif_edits_library_guide_training.json:
+    // 15 tools/topics x 20 tasks, English / Roman Urdu / Urdu / Hindi.
+    // Runs after the Guide's own specific answers above and before the
+    // broad handlers below, and only on a strong match (tool/topic +
+    // task both in the question), so style picking, storyboard,
+    // learn-flow platform replies and menus are never swallowed.
+    if(!(guideCtxPlatformAsk&&guideLower.split(/\s+/).length<=5)&&typeof window!=="undefined"&&window.asifGuideTrainingMatch){
+      const guideTrainLang=(W==="English"&&/\b(kitna|kitne|kitni|kahan|kaise|mujhe|chahiye|batao|bataen|samjhao|seekhna|karna|karun|nahi|wala|wali)\b/.test(w)&&!/\b(what|how|where|which|when|can you|could you|please tell)\b/.test(w))?"Roman Urdu":W;
+      const guideTrain=window.asifGuideTrainingMatch(r,guideTrainLang);
+      if(guideTrain){
+        const guideTrainNote=guideTrainLang==="Roman Urdu"?"Note: menu ke naam app version se thode alag ho sakte hain. Button na mile to apna device aur app version bataen, main wahi jagah bata dunga.":guideTrainLang==="Urdu"?"نوٹ: مینو کے نام ایپ ورژن سے تھوڑے مختلف ہو سکتے ہیں۔ بٹن نہ ملے تو اپنا ڈیوائس اور ایپ ورژن بتائیں، میں وہی جگہ بتاؤں گا۔":guideTrainLang==="Hindi"?"नोट: मेनू के नाम ऐप वर्शन से थोड़े अलग हो सकते हैं। बटन न मिले तो अपना डिवाइस और ऐप वर्शन बताइए, मैं वही जगह बताऊँगा।":"Note: menu names can differ a little by app version. If a button is not there, tell me your device and app version and I will point to the exact place.";
+        return{localized:!0,text:x(guideTrain.categoryLabel+" — "+guideTrain.taskTitle+":",...guideTrain.steps.map((s,i)=>(i+1)+") "+s),guideTrainNote)};
+      }
+    }
+
     // ---- Numbers only / single letter / gibberish: sorry, ask differently ----
     const guideTokens=guideRaw.split(/\s+/).filter(Boolean);
     const guideKnown=new Set(["i","you","me","my","the","a","an","is","are","want","need","help","learn","video","style","price","capcut","davinci","premiere","mujhe","mera","meri","chahiye","seekhna","banao","batao","kaise","kya","hai","nahi","dental","house","course","product","storyboard","caption","music","sound","color","export","client","topic","business","shop","ghar","dukan","special","hello","hi","salam","thanks","ok","yes","no"]);
