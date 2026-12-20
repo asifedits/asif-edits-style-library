@@ -30,5 +30,31 @@
       </p>
     </noscript>
     <script src="assets/app.js" defer></script>
+    <script>
+      // ============================================================
+      // FREE GOOGLE LOGIN (Firebase Auth) — no domain to buy.
+      // One-time setup (about 5 minutes):
+      //   1. console.firebase.google.com -> create a free project.
+      //   2. Authentication -> Sign-in method -> enable Google.
+      //   3. Project settings -> Your apps -> Web app (</>) ->
+      //      copy the firebaseConfig values.
+      //   4. Paste them below, replacing every PASTE_... value.
+      //   5. Authentication -> Settings -> Authorized domains ->
+      //      add this site's address (e.g. asifedits.github.io
+      //      or the Railway domain). localhost works already.
+      // After step 4, "Continue with Google" works. Until then the
+      // button shows these steps and email login works as before.
+      // Full notes: assets/firebase-auth.js
+      // ============================================================
+      window.ASIF_FIREBASE_CONFIG = {
+        apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+        authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+        projectId: "PASTE_YOUR_PROJECT_ID",
+        storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+        messagingSenderId: "PASTE_YOUR_SENDER_ID",
+        appId: "PASTE_YOUR_APP_ID"
+      };
+    </script>
+    <script src="assets/firebase-auth.js" defer></script>
   </body>
 </html>
