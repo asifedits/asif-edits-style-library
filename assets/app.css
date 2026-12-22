@@ -14,6 +14,13 @@
 /* Greeting block: centred when it fits, but never clipped at the top
    on small phones — it starts at the top and scrolls inside the box. */
 .guide-messages>.justify-center{flex:none;margin-block:auto;justify-content:flex-start}
+/* Phones: taller Guide card and two-column starter questions, so the
+   AOA greeting, explanation and steps are fully visible on load. */
+@media (max-width:639px){
+  .guide-card{height:43rem;max-height:43rem}
+  .guide-card [aria-label="Suggested questions"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-card [aria-label="Suggested questions"] button{width:100%;height:auto;min-height:2.5rem;padding-inline:.65rem;white-space:normal;line-height:1.25}
+}
 
 .guide-tools summary{min-height:1.6rem}
 .guide-tools[open]{max-height:11rem;overflow-y:auto}
